@@ -80,7 +80,7 @@
       z-index: 1;
     }
 
-    /* Minimalist Top Floating Brand Pill */
+    /* Minimalist Top Floating Brand Bar */
     .top-header {
       position: fixed;
       top: max(12px, env(safe-area-inset-top));
@@ -89,14 +89,14 @@
       z-index: 10;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       white-space: nowrap;
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--card-border);
-      padding: 5px 10px 5px 14px;
-      border-radius: 999px;
+      padding: 5px 8px 5px 12px;
+      border-radius: 10px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.03);
     }
 
@@ -130,20 +130,10 @@
       color: var(--text-main);
     }
 
-    .app-badge {
-      font-size: 9.5px;
-      font-weight: 600;
+    .app-sub {
+      font-size: 11px;
+      font-weight: 500;
       color: var(--text-muted);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: rgba(28, 25, 23, 0.05);
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-
-    .rotate-hint {
-      font-size: 10.5px;
-      color: var(--text-sub);
     }
 
     /* Bottom Controller & Timeline Hub */
@@ -362,39 +352,38 @@
     /* Mechanism Description */
     .pk-desc-box {
       font-size: 11.5px;
-      line-height: 1.45;
+      line-height: 1.48;
       color: var(--text-muted);
       background: rgba(249, 248, 245, 0.85);
-      padding: 7px 10px;
+      padding: 8px 11px;
       border-radius: var(--radius-sm);
-      border-left: 3px solid var(--accent-pastel);
-      transition: border-color 0.25s ease;
+      border: 1px solid var(--card-border);
     }
 
     .circuit-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      align-items: center;
+      gap: 4px 12px;
     }
 
     .circuit-tag {
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 2.5px 7px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(28, 25, 23, 0.06);
+      padding: 2px 3px;
+      border-radius: 4px;
+      background: transparent;
+      border: none;
       color: var(--text-main);
       display: inline-flex;
       align-items: center;
       gap: 5px;
       cursor: pointer;
-      transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+      transition: opacity 0.2s ease, background-color 0.15s ease;
     }
 
     .circuit-tag:hover {
-      border-color: rgba(28, 25, 23, 0.18);
-      transform: translateY(-1px);
+      background: rgba(28, 25, 23, 0.05);
     }
 
     .circuit-tag.inactive {
@@ -440,12 +429,12 @@
 
     .pill-btn {
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--card-border);
-      padding: 6px 12px;
-      border-radius: 999px;
+      padding: 6px 11px;
+      border-radius: 8px;
       font-family: inherit;
       font-size: 11.5px;
       font-weight: 600;
@@ -454,8 +443,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .pill-btn:hover {
@@ -482,13 +471,13 @@
       border-radius: 50%;
     }
 
-    /* Stack Mode & Preset Chips */
+    /* Stack Mode & Preset Buttons */
     .stack-toggle-btn {
       flex-shrink: 0;
       background: rgba(28, 25, 23, 0.06);
       border: 1px dashed rgba(28, 25, 23, 0.22);
-      padding: 6px 11px;
-      border-radius: 999px;
+      padding: 6px 10px;
+      border-radius: 8px;
       font-family: inherit;
       font-size: 11px;
       font-weight: 700;
@@ -527,8 +516,8 @@
       flex-shrink: 0;
       background: rgba(255, 255, 255, 0.86);
       border: 1px solid var(--card-border);
-      padding: 4px 10px;
-      border-radius: 999px;
+      padding: 4px 9px;
+      border-radius: 6px;
       font-family: inherit;
       font-size: 10px;
       font-weight: 600;
@@ -624,11 +613,7 @@
       .app-title {
         font-size: 12.5px;
       }
-      .app-badge {
-        font-size: 9px;
-        padding: 2px 6px;
-      }
-      .rotate-hint {
+      .app-sub {
         display: none;
       }
       .bottom-hub {
@@ -745,11 +730,10 @@
     <div class="loader-text" id="loader-text">Loading 3D Anatomical Brain...</div>
   </div>
 
-  <!-- Minimal Brand Pill -->
+  <!-- Minimal Brand Header -->
   <div class="top-header">
     <span class="app-title">NeuroChem</span>
-    <span class="app-badge">Pharmacokinetics</span>
-    <span class="rotate-hint">· Drag to rotate</span>
+    <span class="app-sub">Brain Pharmacokinetics</span>
     <button class="sound-btn" id="soundBtn" aria-label="Toggle subtle tones" title="Toggle subtle musical tones">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="soundIcon">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -798,11 +782,11 @@
             </svg>
           </button>
           <div class="scrubber-track" id="scrubberTrack">
-            <div class="timeline-step active" data-step="0"><span class="step-long">0h Ingestion</span><span class="step-short">0h</span></div>
-            <div class="timeline-step" data-step="1"><span class="step-long">1h Early</span><span class="step-short">1h</span></div>
-            <div class="timeline-step" data-step="2"><span class="step-long">Peak (Tmax)</span><span class="step-short">Peak</span></div>
-            <div class="timeline-step" data-step="3"><span class="step-long">t½ Clearance</span><span class="step-short">t½</span></div>
-            <div class="timeline-step" data-step="4"><span class="step-long">Years (Chronic)</span><span class="step-short">Years</span></div>
+            <div class="timeline-step active" data-step="0"><span class="step-long">0h Dose</span><span class="step-short">0h</span></div>
+            <div class="timeline-step" data-step="1"><span class="step-long">1h Onset</span><span class="step-short">1h</span></div>
+            <div class="timeline-step" data-step="2"><span class="step-long">Peak</span><span class="step-short">Peak</span></div>
+            <div class="timeline-step" data-step="3"><span class="step-long">t½ Clear</span><span class="step-short">t½</span></div>
+            <div class="timeline-step" data-step="4"><span class="step-long">Years</span><span class="step-short">Years</span></div>
           </div>
         </div>
 
@@ -2500,10 +2484,8 @@
         descEl.innerText = activeDrugs
           .map(d => `${d.name}: ${d.timeline[stepIdx].desc}`)
           .join(' ');
-        descEl.style.borderLeftColor = currentDrug.colorHex;
       } else {
         descEl.innerText = currentDrug.timeline[stepIdx].desc;
-        descEl.style.borderLeftColor = currentDrug.colorHex;
       }
 
       // Clickable Circuit Tags (colored by contributing compound; overlapping regions show dual-dot)

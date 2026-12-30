@@ -20,7 +20,7 @@ window.neurochem.focusBrainRegion('cerebellum')
 window.neurochem.checkStackInteraction(['ssri', 'snri'])
 ```
 
-Also exposes WebMCP (`navigator.modelContext`), URL state (`?compound=caffeine,theanine&phase=2`), `llms.txt`, and `agent-card.json`.
+Also exposes WebMCP (`document.modelContext`), URL state (`?compound=caffeine,theanine&phase=2`), `llms.txt`, and `agent-card.json`.
 
 ## License
 

@@ -9,7 +9,7 @@
 - [A2A Agent Card](https://h3manth.com/fun/neurochem/agent-card.json): Machine-readable WebMCP tool schemas.
 - [Source Code](https://github.com/hemanth/neurochem): MIT licensed static web app.
 
-## WebMCP & Browser Agent API (`navigator.modelContext` / `window.neurochem`)
+## WebMCP & Browser Agent API (`document.modelContext` / `window.neurochem`)
 
 - `select_compounds({ compounds, phase })`: Select or combine up to 4 compounds (`ssri`, `snri`, `caffeine`, `theanine`, `creatine`, `stimulant`, `psilocybin`, `magnesium`, `ketamine`, `lithium`) and set phase `0..4`.
 - `set_timeline_phase({ phase })`: Jump to `0` (0h Ingestion), `1` (1h Early), `2` (Peak Tmax), `3` (t1/2 Clearance), or `4` (Years Chronic).

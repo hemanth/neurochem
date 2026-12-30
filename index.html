@@ -2783,7 +2783,7 @@
 
     animate();
 
-    // --- URL DEEP-LINK + WEBMCP (navigator.modelContext) & PROGRAMMATIC AGENT API ---
+    // --- URL DEEP-LINK + WEBMCP (document.modelContext) & PROGRAMMATIC AGENT API ---
     function syncStateFromUrl() {
       const params = new URLSearchParams(window.location.search);
       const compParam = params.get('compound') || params.get('compounds');
@@ -2858,62 +2858,91 @@
     };
     window.neurochem = neurochemApi;
 
-    // Register WebMCP tools when supported by agentic browsers
-    if (navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+    /** WebMCP has lived in three places. The tool object carries both the flat and the nested description. */
+    function registerTool({ name, readOnly, execute, ...words }) {
+      const at = window.toolManager ?? document.modelContext ?? navigator.modelContext;
+      if (!at?.registerTool) return;
+      const failed = (e) => console.warn(`WebMCP: ${name} was not registered`, e);
       try {
-        navigator.modelContext.registerTool({
-          name: 'select_compounds',
-          description: 'Select or combine up to 4 neuroactive compounds in NeuroChem, animate them in 3D, and return pharmacokinetics, active brain regions, and interactions.',
-          inputSchema: {
-            type: 'object',
-            properties: {
-              compounds: { type: 'array', items: { type: 'string', enum: MEDICINES.map(m => m.id) } },
-              phase: { type: 'integer', minimum: 0, maximum: 4, description: '0=0h Ingestion, 1=1h Early, 2=Peak Tmax, 3=t1/2 Clearance, 4=Years Chronic' }
-            },
-            required: ['compounds']
-          },
-          execute: ({ compounds, phase }) => neurochemApi.selectCompounds(compounds, phase)
-        });
-        navigator.modelContext.registerTool({
-          name: 'set_timeline_phase',
-          description: 'Set the pharmacokinetic timeline phase (0=0h, 1=1h, 2=Peak, 3=t1/2, 4=Years) for the active compounds.',
-          inputSchema: {
-            type: 'object',
-            properties: { phase: { type: 'integer', minimum: 0, maximum: 4 } },
-            required: ['phase']
-          },
-          execute: ({ phase }) => neurochemApi.setTimelinePhase(phase)
-        });
-        navigator.modelContext.registerTool({
-          name: 'focus_brain_region',
-          description: 'Rotate the 3D human brain camera smoothly to face a specific anatomical structure.',
-          inputSchema: {
-            type: 'object',
-            properties: { region: { type: 'string', enum: Object.keys(BRAIN_REGIONS) } },
-            required: ['region']
-          },
-          execute: ({ region }) => neurochemApi.focusBrainRegion(region)
-        });
-        navigator.modelContext.registerTool({
-          name: 'check_stack_interaction',
-          description: 'Evaluate pharmacological synergy or clinical caution for a combination of compounds.',
-          inputSchema: {
-            type: 'object',
-            properties: { compounds: { type: 'array', items: { type: 'string', enum: MEDICINES.map(m => m.id) } } },
-            required: ['compounds']
-          },
-          execute: ({ compounds }) => neurochemApi.checkStackInteraction(compounds)
-        });
-        navigator.modelContext.registerTool({
-          name: 'list_compounds',
-          description: 'List all 10 neuroactive compounds with half-life, Tmax, target brain structures, and molecular reactions.',
-          inputSchema: { type: 'object', properties: {} },
-          execute: () => neurochemApi.listCompounds()
-        });
-      } catch (e) {
-        console.warn('WebMCP registration skipped:', e);
-      }
+        Promise.resolve(at.registerTool({
+          name,
+          ...words,
+          annotations: { readOnlyHint: readOnly },
+          naturalLanguageProperties: { ...words, annotations: { effectHint: readOnly ? 'none' : 'modifies' } },
+          execute: async (input) => execute(input ?? {})
+        })).catch(failed);
+      } catch (e) { failed(e); }
     }
+
+    // WebMCP tools
+    registerTool({
+      name: 'select_compounds',
+      title: 'Select compounds',
+      readOnly: false,
+      description: 'Select or combine up to 4 neuroactive compounds in NeuroChem, animate them in 3D, and return pharmacokinetics, active brain regions, and interactions.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          compounds: { type: 'array', items: { type: 'string', enum: MEDICINES.map(m => m.id) } },
+          phase: { type: 'integer', minimum: 0, maximum: 4, description: '0=0h Ingestion, 1=1h Early, 2=Peak Tmax, 3=t1/2 Clearance, 4=Years Chronic' }
+        },
+        required: ['compounds']
+      },
+      outputSchema: { type: 'object' },
+      execute: ({ compounds, phase }) => neurochemApi.selectCompounds(compounds, phase)
+    });
+
+    registerTool({
+      name: 'set_timeline_phase',
+      title: 'Set the timeline phase',
+      readOnly: false,
+      description: 'Set the pharmacokinetic timeline phase (0=0h, 1=1h, 2=Peak, 3=t1/2, 4=Years) for the active compounds.',
+      inputSchema: {
+        type: 'object',
+        properties: { phase: { type: 'integer', minimum: 0, maximum: 4 } },
+        required: ['phase']
+      },
+      outputSchema: { type: 'object' },
+      execute: ({ phase }) => neurochemApi.setTimelinePhase(phase)
+    });
+
+    registerTool({
+      name: 'focus_brain_region',
+      title: 'Focus a brain region',
+      readOnly: false,
+      description: 'Rotate the 3D human brain camera smoothly to face a specific anatomical structure.',
+      inputSchema: {
+        type: 'object',
+        properties: { region: { type: 'string', enum: Object.keys(BRAIN_REGIONS) } },
+        required: ['region']
+      },
+      outputSchema: { type: 'object' },
+      execute: ({ region }) => neurochemApi.focusBrainRegion(region)
+    });
+
+    registerTool({
+      name: 'check_stack_interaction',
+      title: 'Check an interaction',
+      readOnly: true,
+      description: 'Evaluate pharmacological synergy or clinical caution for a combination of compounds.',
+      inputSchema: {
+        type: 'object',
+        properties: { compounds: { type: 'array', items: { type: 'string', enum: MEDICINES.map(m => m.id) } } },
+        required: ['compounds']
+      },
+      outputSchema: { type: 'object' },
+      execute: ({ compounds }) => neurochemApi.checkStackInteraction(compounds)
+    });
+
+    registerTool({
+      name: 'list_compounds',
+      title: 'List compounds',
+      readOnly: true,
+      description: 'List all 10 neuroactive compounds with half-life, Tmax, target brain structures, and molecular reactions.',
+      inputSchema: { type: 'object', properties: {} },
+      outputSchema: { type: 'array', items: { type: 'object' } },
+      execute: () => neurochemApi.listCompounds()
+    });
 
     // --- RESPONSIVE WINDOW RESIZE ---
     let resizeTimer = null;
